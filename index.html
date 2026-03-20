@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You</title>
+  <meta name="description" content="A quiet digital letter, written for one person." />
+  <meta name="theme-color" content="#0c0810" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Nunito:wght@200;300;400;500;600&family=Dancing+Script:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+
+  <!-- ═══ ENTRY SCREEN ═══ -->
+  <div id="entry-screen">
+    <canvas id="star-canvas"></canvas>
+    <div class="entry-content">
+      <p class="entry-hey">Hey</p>
+      <p class="entry-name">Morndhira</p>
+      <p class="entry-sub">(My Ammara)</p>
+      <div class="entry-gap"></div>
+      <p class="entry-q">do you wanna open?</p>
+      <p class="entry-disclaimer">it's a little heavy… and probably the last time I'll say these things.</p>
+      <div class="entry-buttons">
+        <button class="entry-btn" id="entry-btn">Yes</button>
+        <button class="entry-btn entry-btn--no" id="entry-btn-no">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NO SCREEN (if she chooses not to open) ═══ -->
+  <div id="no-screen" class="no-screen hidden">
+    <div class="no-content">
+      <p class="no-line">That's okay.</p>
+      <p class="no-line">I just wanted you to know…</p>
+      <p class="no-line no-big">Happy Birthday, Morndhira.</p>
+      <p class="no-line">I hope today is kind to you.</p>
+      <p class="no-line">Take care of yourself. Always.</p>
+      <p class="no-line no-heart">♡</p>
+    </div>
+  </div>
+
+  <!-- Ambient Audio -->
+  <audio id="ambient-audio" loop preload="auto">
+    <source src="https://cdn.pixabay.com/audio/2022/02/23/audio_ea70ad08e0.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Scroll Progress (top bar) -->
+  <div id="scroll-progress"></div>
+
+  <!-- Vertical Side Progress -->
+  <div class="side-progress" id="side-progress">
+    <div class="side-progress-fill" id="side-progress-fill"></div>
+  </div>
+
+  <!-- Touch Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Sparkle Container -->
+  <div id="sparkle-container"></div>
+
+  <!-- ═══ MAIN ═══ -->
+  <main id="main-content" class="hidden">
+
+    <!-- ▓▓▓ HERO: BIRTHDAY (full-screen, separate) ▓▓▓ -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <p class="tw" id="tw-1" data-text="Hey…"></p>
+        <p class="tw" id="tw-2" data-text="Today is not just another day."></p>
+        <p class="tw" id="tw-3" data-text="It's your day."></p>
+        <p class="tw tw--big" id="tw-4" data-text="Happy Birthday"></p>
+        <p class="tw tw--name" id="tw-5" data-text="Morndhira ♡"></p>
+      </div>
+      <div class="scroll-cue hidden" id="scroll-cue">
+        <span class="scroll-cue-text">scroll down</span>
+        <span class="scroll-cue-arrow">↓</span>
+      </div>
+    </section>
+
+    <!-- ▓▓▓ JOURNEY (scrollable sections) ▓▓▓ -->
+    <div id="journey" class="journey hidden">
+
+      <!-- ── WHY THIS EXISTS ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <div class="breath">✦</div>
+          <p>I wanted to do this once…</p>
+          <p>Not because I expected anything back.</p>
+          <p>But because some things deserve to be said,<br />even when the timing isn't perfect.</p>
+          <p>Even when the person isn't yours anymore.</p>
+        </div>
+      </section>
+
+      <!-- ── BREATH (transition into praise) ── -->
+      <section class="sec sec--pause" data-group>
+        <div class="wrap">
+          <p class="pause-line" data-pause="0">So I'll start with what I should've said more often.</p>
+        </div>
+      </section>
+
+      <!-- ── THINGS THAT MAKE YOU… YOU (part 1) ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--rose">Things that make you… you</h2>
+
+          <p class="hl hl--rose">Your kindness.</p>
+          <p>It's quiet… not loud, not for attention.<br />The kind that just exists in the way you treat people.</p>
+          <p>The way you care, even when nobody is watching…<br />even when nobody says thank you.</p>
+
+          <p class="hl hl--rose">The way you look… to me.</p>
+          <p>I don't think I ever told you this properly…<br />but there were moments — small ones — where you just
+            stayed in my mind.</p>
+          <p>The way you smiled while talking to me… that one time…<br />it wasn't something big, but it stayed.</p>
+          <p>You looked… peaceful. Real.<br />And I think that's when I realized how beautiful you are…<br />in a way
+            that's hard to explain.</p>
+        </div>
+      </section>
+
+      <!-- ── THINGS THAT MAKE YOU… YOU (part 2) ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <p class="hl hl--rose">The way you love your people.</p>
+          <p>The way you care about your loved ones…<br />the way you show up for them…<br />I saw that. I always did.
+          </p>
+          <p>And maybe… I couldn't become one of those people the way I wanted to…<br />but that doesn't change how much
+            I respected that part of you.</p>
+        </div>
+      </section>
+      <!-- ── THINGS I ADMIRE ABOUT YOU ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--lavender">Things I Admire About You</h2>
+          <p>You're emotionally strong —<br />not in the way people pretend to be, but actually.</p>
+          <p>You carry things inside you that most people wouldn't know how to hold…<br />and you still show up the next
+            day like nothing happened.</p>
+          <p>You care deeply.<br />About people. About doing the right thing.<br />About being someone your loved ones
+            can depend on.</p>
+          <p>You try, even when it's hard.<br />Even when nobody acknowledges it.<br />Even when the world gives you
+            every reason not to.</p>
+          <p>That takes more courage than most people will ever understand.</p>
+          <p>And I don't think anyone's told you that enough.</p>
+        </div>
+      </section>
+
+      <!-- ── PAUSE 1 ── -->
+      <section class="sec sec--pause" data-group>
+        <div class="wrap">
+          <p class="pause-line" data-pause="0">Sometimes I just sit quietly…</p>
+          <p class="pause-line" data-pause="1500">and think about things I never said.</p>
+          <p class="pause-line" data-pause="3500">Maybe this is me finally saying them.</p>
+        </div>
+      </section>
+
+      <!-- ── NOTE 1 ── -->
+      <section class="sec sec--note" data-group>
+        <div class="note note--rose">
+          <span class="note-mark">"</span>
+          I hope today brings you a moment where you genuinely smile… without thinking about anything else.
+        </div>
+      </section>
+
+      <!-- ── LETTER 1 ── -->
+      <section class="sec" data-group>
+        <div class="card card--rose" data-interactive>
+          <div class="card-glow"></div>
+          <div class="card-body">
+            <p>I don't know what place I hold in your life today.</p>
+            <p>And honestly, I've stopped trying to figure that out.</p>
+            <p>But I know what we had was real.</p>
+            <p>And I've never taken that lightly.</p>
+            <p>Whatever it was — whatever it became —<br />it mattered. Deeply.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── YOUR STRENGTH ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--lavender">Your strength</h2>
+          <p>You're brave… in a way that doesn't need to be announced.</p>
+          <p>You know how to handle things.<br />Not perfectly… but steadily.<br />And that matters more than people
+            realize.</p>
+          <p>You're mature.<br />The way you think… carefully, deeply, practically…<br />you see things from angles most
+            people don't even consider.</p>
+          <p>The way you care about people…<br />even when they don't notice… even when they don't return it…<br />that
+            says everything about who you are.</p>
+          <p>And I always saw how hard you tried.<br />Even on days when it wasn't easy.<br />Even on days when it
+            would've been easier to just stop.</p>
+        </div>
+      </section>
+
+      <!-- ── SONG ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--peach">A Song For You</h2>
+          <p class="dim">I found this and thought of you.</p>
+          <div class="song-wrap">
+            <iframe style="border-radius:12px"
+              src="https://open.spotify.com/embed/track/3CeCwYWvdfXbZLKhTkgazG?utm_source=generator&theme=0"
+              width="100%" height="152" frameBorder="0" allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── LETTER 2 ── -->
+      <section class="sec" data-group>
+        <div class="card card--gold" data-interactive>
+          <div class="card-glow"></div>
+          <div class="card-body">
+            <p>There are conversations I replay in my head sometimes.</p>
+            <p>Not because I'm stuck in the past ,</p>
+            <p>but because some moments just stay with you.</p>
+            <p>They become a part of how you understand yourself.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── THE HEAVY HEART (raw feelings letter) ── -->
+      <section class="sec" data-group>
+        <div class="card card--rose" data-interactive>
+          <div class="card-glow"></div>
+          <div class="card-body">
+            <p>I've already said so much…<br />in those long messages I used to send you.</p>
+            <p>Sometimes I wonder if they felt too heavy…</p>
+            <p>too much… maybe even
+              overwhelming.</p>
+            <p>And I get it now.</p>
+            <p>Back then… I didn't know how to hold my feelings quietly.<br />I just poured everything out… all at once.
+            </p>
+            <p>Maybe that wasn't fair to you.</p>
+            <p>But those words… all of them…<br />they came from a real place.</p>
+            <p>It was just me…<br />not knowing how else to love you.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PAUSE 2 ── -->
+      <section class="sec sec--pause" data-group>
+        <div class="wrap">
+          <p class="pause-line" data-pause="0">I didn't want to rush you.</p>
+          <p class="pause-line" data-pause="1800">I just wanted to be there.</p>
+          <p class="pause-line" data-pause="4000">Even if "there" was just a screen apart.</p>
+        </div>
+      </section>
+
+      <!-- ── NOTE 2 ── -->
+      <section class="sec sec--note" data-group>
+        <div class="note note--gold">
+          <span class="note-mark">"</span>
+          I hope life becomes softer with you… in ways it hasn't been before.
+        </div>
+      </section>
+
+      <!-- ── WHAT YOU TAUGHT ME (part 1) ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--gold">What you taught me</h2>
+          <p>You taught me what it feels like…<br />to care about someone more than myself.</p>
+          <p>Before you… I didn't even know I could feel like that.</p>
+          <p>You changed the way I see things —<br />not by trying to… but just by being yourself.</p>
+          <p>You made me grow in ways I didn't even know I needed.<br />And honestly… I didn't realize it while it was
+            happening.</p>
+        </div>
+      </section>
+
+      <!-- ── WHAT YOU TAUGHT ME (part 2) ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <p>You helped me… more than you'll probably ever understand.</p>
+          <p>There were so many times I had you…<br />someone I could say anything to…<br />someone I could share
+            everything with.</p>
+          <p>And you never really judged me.<br />Okay… sometimes you did — especially when I said something stupid and
+            you got a little angry 😄<br />but even that felt real.</p>
+          <p>You were good to me.<br />You still are… in the way I remember you.<br />And maybe…I'll always remember you
+            that way..</p>
+        </div>
+      </section>
+
+      <!-- ── TONE SHIFT (breath before the harder parts) ── -->
+      <section class="sec sec--pause" data-group>
+        <div class="wrap">
+          <p class="pause-line" data-pause="0">But this isn't just about the good parts.</p>
+          <p class="pause-line" data-pause="2000">There are things I need to be honest about too.</p>
+        </div>
+      </section>
+
+      <!-- ── LETTER 3 ── -->
+      <section class="sec" data-group>
+        <div class="card card--lavender" data-interactive>
+          <div class="card-glow"></div>
+          <div class="card-body">
+            <p>I think the hardest part</p>
+            <p>was learning that caring about someone deeply</p>
+            <p>doesn't always mean you get to stay.</p>
+            <p>But it doesn't make the caring less real.</p>
+            <p>If anything, it makes it more honest.</p>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- ── NOTE 3 (original) ── -->
+      <section class="sec sec--note" data-group>
+        <div class="note note--lavender">
+          <span class="note-mark">"</span>
+          You deserve good things — even if I'm not there to see them.
+        </div>
+      </section>
+
+      <!-- ── IF THINGS WERE DIFFERENT (part 1) ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--rose">If things were different</h2>
+          <p>If things were different… I think I would've loved you<br />in a quieter, better way.</p>
+          <p>I still don't know the exact reason why I loved you.<br />There was no single moment… no single
+            explanation.</p>
+          <p>I just… did.<br />Slowly, completely, without even realizing when it became this much.</p>
+          <p>And yeah… I was naive.<br />I probably overwhelmed you sometimes…<br />maybe made you nervous, maybe made
+            things heavier than they should've been.</p>
+        </div>
+      </section>
+
+      <!-- ── IF THINGS WERE DIFFERENT (part 2) ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <p>I kept trying, offering, pushing…<br />thinking that's what love is supposed to look like.</p>
+          <p>But you… you never complained first.<br />You were going through your own things, quietly…<br />and I
+            didn't always understand that the way I should have.</p>
+          <p>Maybe I didn't do everything right.<br />Actually… I know I didn't.</p>
+          <p>But whatever I felt — it was real.</p>
+          <p>And now…<br />it is what it is.<br />Some things don't need to be fixed anymore… just understood.</p>
+        </div>
+      </section>
+
+      <!-- ── NOTE ── -->
+      <section class="sec sec--note" data-group>
+        <div class="note note--lavender">
+          <span class="note-mark">"</span>
+          I hope you never lose the way you care about people… even if the world doesn't always deserve it.
+        </div>
+      </section>
+
+      <!-- ── WISH MACHINE ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--gold">A Wish Machine</h2>
+          <p>Every tap, a new wish. Just for you.</p>
+          <div class="wish-box">
+            <p class="wish-text" id="wish-text">Tap the button below.</p>
+            <button class="wish-btn" id="wish-btn">✦ Make a Wish ✦</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── IF LIFE WAS KINDER ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--rose">If Life Was Kinder</h2>
+          <p>If life was simpler…<br />maybe we'd be sitting somewhere right now,<br />not reading this on a screen.</p>
+          <p>Maybe I'd be the one saying happy birthday to your face.<br />Maybe you'd roll your eyes and tell me I'm
+            being dramatic.</p>
+          <p>But life wasn't simple for us.<br />It gave us distance, timing, and a hundred reasons it shouldn't work.
+          </p>
+          <p>And still…<br />even now…<br />I just hope you're okay.</p>
+          <p>That's all I've ever really wanted.</p>
+        </div>
+      </section>
+
+      <!-- ── PAUSE ── -->
+      <section class="sec sec--pause" data-group>
+        <div class="wrap">
+          <p class="pause-line" data-pause="0">Some feelings don't fade.</p>
+          <p class="pause-line" data-pause="2200">They just learn to sit quietly.</p>
+          <p class="pause-line" data-pause="4800">And wait.</p>
+        </div>
+      </section>
+
+      <!-- ── DISTANCE (visa/map) ── -->
+      <section class="sec sec--distance" data-group>
+        <div class="distance-map">
+          <img src="/distance-map.png" alt="" class="distance-img" />
+        </div>
+        <div class="wrap distance-text">
+          <p class="distance-line">We were just a few documents away</p>
+          <p class="distance-line distance-line--accent">from a lifetime.</p>
+          <p class="distance-sub">Years… One visa. A thousand unsaid things.</p>
+        </div>
+      </section>
+
+      <!-- ── NOTE 4 ── -->
+      <section class="sec sec--note" data-group>
+        <div class="note note--peach">
+          <span class="note-mark">"</span>
+          And I hope… somewhere… you're at peace with everything.
+        </div>
+      </section>
+
+      <!-- ── SILENT ── -->
+      <section class="sec sec--silent" data-group>
+        <p class="silent-text">I didn't want to disturb your peace.</p>
+        <p class="silent-text">I just wanted you to know…</p>
+        <p class="silent-text">someone out there still carries you gently.</p>
+      </section>
+
+      <!-- ── REFLECTION ── -->
+      <section class="sec" data-group>
+        <div class="wrap dim">
+          <p>Things didn't go as I hoped.</p>
+          <p>We tried hard… but we couldn't be together.</p>
+          <p>And I'm not asking you to carry that weight.</p>
+          <p>If there's any guilt sitting somewhere inside you…<br />please… let it go.</p>
+          <p>You didn't do anything wrong.<br />We just belonged to a story that didn't get its ending.</p>
+          <p>Some things just unfold differently<br />than you imagined.</p>
+          <p>And instead of holding onto what didn't happen,<br />I choose to be grateful for what did.</p>
+        </div>
+      </section>
+
+      <!-- ── BUT TODAY (birthday reminder) ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--peach">But today…</h2>
+          <p>Today isn't about any of that.</p>
+          <p>Today is yours.</p>
+          <p>And you deserve to feel light today.<br /></p>
+          <p>Let yourself smile.</p>
+        </div>
+      </section>
+
+      <!-- ── WHAT REMAINS ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--gold">What Remains</h2>
+          <p>Not everything has to stay<br />to be meaningful.</p>
+          <p>Some things just…<br />become a part of you.</p>
+          <p>And you became a part of me<br />that I'll never try to remove.</p>
+        </div>
+      </section>
+
+
+
+      <!-- ── MICRO (freeing her) — pinned pause ── -->
+      <section class="sec sec--pause" data-group>
+        <div class="wrap">
+          <p class="pause-line" data-pause="0">You don't have to reply.</p>
+          <p class="pause-line" data-pause="1500">You don't have to feel anything.</p>
+          <p class="pause-line" data-pause="3000">You are allowed to move forward without looking back.</p>
+          <p class="pause-line" data-pause="5000">You don't owe me anything. Not even a thought.</p>
+          <p class="pause-line" data-pause="7000">This is just… from me to you.<br />No strings. No weight. Just this.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── PAUSE 3 (next life) ── -->
+      <section class="sec sec--pause" data-group>
+        <div class="wrap">
+          <p class="pause-line" data-pause="0">Maybe in another life…</p>
+          <p class="pause-line" data-pause="2000">if I come back…</p>
+          <p class="pause-line" data-pause="4500">I'd find you again.</p>
+          <p class="pause-line" data-pause="7000">And maybe you'd remember me too.</p>
+        </div>
+      </section>
+
+      <!-- ── FINAL LETTER ── -->
+      <section class="sec" data-group>
+        <div class="card card--teal" data-interactive>
+          <div class="card-glow"></div>
+          <div class="card-body">
+            <p>If you ever wonder whether someone out there</p>
+            <p>still thinks of you with respect and warmth —</p>
+            <p>without any agenda, without any expectation —</p>
+            <p>the answer is yes. Always.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VOICE NOTES ── -->
+      <section class="sec" data-group>
+        <div class="wrap">
+          <h2 class="title title--teal">A Voice Note</h2>
+          <p class="dim">Some things are better heard than read.</p>
+          <div class="voice-wrap">
+            <div class="voice-card">
+              <p class="voice-label">Voice Note 1</p>
+              <audio controls preload="none">
+                <source src="/voice1.mp3" type="audio/mpeg" />
+              </audio>
+            </div>
+            <div class="voice-card">
+              <p class="voice-label">Voice Note 2</p>
+              <audio controls preload="none">
+                <source src="/voice2.mp3" type="audio/mpeg" />
+              </audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ENDING ── -->
+      <section class="sec sec--pause sec--ending" data-group>
+        <div class="wrap">
+          <p class="pause-line end-line" data-pause="0">I rewrote this a few times…</p>
+          <p class="pause-line end-line" data-pause="800">but this is the simplest version.</p>
+          <p class="pause-line end-line" data-pause="2000">That's all I wanted to say.</p>
+          <p class="pause-line end-big" data-pause="3500">Happy Birthday.</p>
+          <p class="pause-line end-line" data-pause="5000">Take care of yourself.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="breath breath--slow">♡</div>
+        <p>— written quietly, for you —</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
